@@ -13,6 +13,8 @@ owner can review it, or hand a period to an AI, when progress stalls.
 - **Do not write design documents, specs, plans or artifacts unless the owner asks.**
   This file is the single home for project knowledge; keep it current instead.
   Automatic reviewers are fine; automatic design or spec writing is not.
+- **Do not over-engineer. No tests are required.** Do not write automated tests or set
+  up test tooling unless the owner asks. Prefer the simplest thing that works.
 - **The technology stack is the owner's call.** They will give engineering direction
   later. Do not pick a framework, language or database on your own.
 - **Real health data never goes through an AI chat session.** No real weights, photos,
