@@ -1,0 +1,20 @@
+/* The owner's four colours mapped onto shadcn's theme variables. */
+:root {
+  --background: #ffffff;
+  --foreground: #121117;
+  --card: #ffffff;
+  --card-foreground: #121117;
+  --popover: #ffffff;
+  --popover-foreground: #121117;
+  --primary: #ff7aac;
+  --primary-foreground: #121117;
+  --secondary: #121117;
+  --secondary-foreground: #ffffff;
+  --muted: #ffffff;
+  --muted-foreground: #4d4c5c;
+  --accent: #ffe3ee;
+  --accent-foreground: #121117;
+  --border: rgba(18, 17, 23, 0.16);
+  --input: rgba(18, 17, 23, 0.3);
+  --ring: #ff7aac;
+}

@@ -1,0 +1,271 @@
+/* Layout only. Colours, type and controls come from each library. */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.lb-app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--lb-bg);
+  color: var(--lb-text);
+  overflow: hidden;
+}
+
+.lb-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px 8px;
+  min-height: 60px;
+  box-sizing: border-box;
+}
+
+.lb-main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 16px 16px;
+  box-sizing: border-box;
+}
+
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lb-between {
+  justify-content: space-between;
+}
+.lb-baseline {
+  align-items: baseline;
+  gap: 4px;
+}
+.lb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lb-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lb-grow {
+  flex: 1;
+  min-width: 0;
+}
+.lb-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.lb-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.lb-grid7 {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  justify-items: center;
+  text-align: center;
+}
+.lb-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.lb-center {
+  text-align: center;
+}
+
+/* Photo placeholders */
+.lb-photo {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--lb-radius);
+  display: grid;
+  place-items: center;
+  background: var(--lb-fill);
+  color: var(--lb-muted);
+  width: 100%;
+  box-sizing: border-box;
+}
+.lb-photo-empty {
+  background: transparent;
+  border: 1.5px dashed var(--lb-border);
+}
+.lb-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 3px;
+  scrollbar-width: none;
+}
+.lb-thumb {
+  flex: none;
+  width: 54px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+.lb-thumb .lb-photo {
+  border-radius: calc(var(--lb-radius) * 0.6);
+}
+.lb-thumb-on .lb-photo {
+  outline: 2px solid var(--lb-text);
+  outline-offset: 1px;
+}
+
+/* Bottom navigation */
+.lb-nav {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--lb-surface);
+  border-top: 1px solid var(--lb-border);
+  padding-bottom: 14px; /* stands in for the iPhone home-indicator area */
+}
+.lb-nav button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--lb-muted);
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+}
+.lb-nav button[aria-current='page'] {
+  color: var(--lb-text);
+  font-weight: 600;
+  box-shadow: inset 0 3px 0 var(--lb-accent);
+}
+.lb-nav .lb-nav-primary {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lb-accent);
+  color: var(--lb-accent-fg);
+  margin-top: -18px;
+  border: 2px solid var(--lb-text);
+  box-sizing: border-box;
+  box-shadow: 0 0 0 4px var(--lb-surface);
+}
+
+/* Check-in flow */
+.lb-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 0 16px 8px;
+}
+.lb-steps span {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--lb-fill);
+}
+.lb-steps span.lb-on {
+  background: var(--lb-text);
+}
+.lb-actions {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 26px;
+  background: var(--lb-surface);
+  border-top: 1px solid var(--lb-border);
+}
+.lb-actions > :last-child {
+  flex: 1;
+}
+
+/* Lists */
+.lb-list {
+  display: flex;
+  flex-direction: column;
+}
+.lb-list > * + * {
+  border-top: 1px solid var(--lb-border);
+}
+.lb-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 0;
+}
+.lb-item-icon {
+  color: var(--lb-muted);
+  display: grid;
+}
+.lb-chevron {
+  color: var(--lb-muted);
+  display: grid;
+}
+
+/* Chart */
+.lb-chart {
+  position: relative;
+  width: 100%;
+}
+.lb-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.lb-chart text {
+  font-size: 11px;
+  fill: var(--lb-muted);
+  font-family: inherit;
+}
+.lb-chart .lb-chart-value {
+  fill: var(--lb-text);
+  font-weight: 600;
+}
+.lb-tip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  background: var(--lb-text);
+  color: var(--lb-surface);
+  font-size: 11px;
+  line-height: 1.3;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Running box */
+.lb-facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 18px;
+  text-align: right;
+  white-space: nowrap;
+}

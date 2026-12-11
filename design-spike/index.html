@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Component library comparison</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 20px 24px; font: 15px/1.5 system-ui, sans-serif; background: #eceef1; color: #1c1e21; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      p.lede { margin: 0 0 14px; color: #5b6068; max-width: 75ch; }
+      .picker { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; align-items: center; }
+      .picker span { color: #5b6068; font-size: 13px; margin-right: 4px; }
+      .picker button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid #cfd3d9; background: #fff; color: inherit; cursor: pointer; }
+      .picker button[aria-pressed="true"] { background: #1c1e21; color: #fff; border-color: #1c1e21; }
+      .row { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 16px; align-items: flex-start; }
+      .col { flex: 0 0 auto; }
+      .col h2 { font-size: 15px; margin: 0 0 2px; }
+      .col h2 a { color: inherit; }
+      .col p { margin: 0 0 10px; color: #5b6068; font-size: 13px; }
+      iframe { width: 390px; height: 790px; border: 1px solid #cfd3d9; border-radius: 28px; background: #fff; display: block; }
+    </style>
+  </head>
+  <body>
+    <h1>Logbook app, four ways</h1>
+    <p class="lede">The same app, the same invented numbers and your four colours (light pink, pure pink, white, black), built with each library's real components. Each frame is the usable screen of an iPhone (390 × 790). The frames are live: tap the bottom bar inside any of them, or use these buttons to switch all four at once.</p>
+    <div class="picker" id="picker">
+      <span>Show:</span>
+      <button data-s="week">Week · Health</button>
+      <button data-s="week-life">Week · Lifestyle</button>
+      <button data-s="checkin-1">Check-in 1 · Photos</button>
+      <button data-s="checkin-2">Check-in 2 · Entries</button>
+      <button data-s="checkin-3">Check-in 3 · Review</button>
+      <button data-s="photos">Photos</button>
+      <button data-s="trends">Trends</button>
+      <button data-s="more">More</button>
+    </div>
+    <div class="row">
+      <div class="col"><h2><a href="/shadcn.html" target="_blank">shadcn/ui</a></h2><p>Compact, crisp, Geist font</p><iframe data-lib="shadcn" title="shadcn/ui"></iframe></div>
+      <div class="col"><h2><a href="/mantine.html" target="_blank">Mantine</a></h2><p>Clean, squared-off, system font</p><iframe data-lib="mantine" title="Mantine"></iframe></div>
+      <div class="col"><h2><a href="/heroui.html" target="_blank">HeroUI</a></h2><p>Soft, rounded, Apple-like shapes</p><iframe data-lib="heroui" title="HeroUI"></iframe></div>
+      <div class="col"><h2><a href="/mui.html" target="_blank">Material UI</a></h2><p>Google Material shapes, Roboto font</p><iframe data-lib="mui" title="Material UI"></iframe></div>
+    </div>
+    <script>
+      const frames = document.querySelectorAll('iframe')
+      const buttons = document.querySelectorAll('#picker button')
+      function show(screen) {
+        frames.forEach((f) => {
+          const url = '/' + f.dataset.lib + '.html#' + screen
+          if (f.contentWindow && f.src) f.contentWindow.location.replace(url)
+          else f.src = url
+        })
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === screen)))
+        history.replaceState(null, '', '#' + screen)
+      }
+      buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.s)))
+      show(location.hash.slice(1) || 'week')
+    </script>
+  </body>
+</html>
